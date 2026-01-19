@@ -1,0 +1,206 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Elevated luxury color palette - warm ivory and sophisticated neutrals */
+:root {
+  --background: #f5f3ef;
+  --foreground: #1a1a1a;
+  --card: #faf9f7;
+  --card-foreground: #1a1a1a;
+  --popover: #faf9f7;
+  --popover-foreground: #1a1a1a;
+  --primary: #1a1a1a;
+  --primary-foreground: #f5f3ef;
+  --secondary: #e8e4dd;
+  --secondary-foreground: #1a1a1a;
+  --muted: #ebe8e3;
+  --muted-foreground: #78746d;
+  --accent: #c4a98a;
+  --accent-foreground: #1a1a1a;
+  --destructive: #b54b4b;
+  --destructive-foreground: #faf9f7;
+  --border: #ddd9d2;
+  --input: #ddd9d2;
+  --ring: #c4a98a;
+  --chart-1: #c4a98a;
+  --chart-2: #8b7355;
+  --chart-3: #5c4f3d;
+  --chart-4: #d4c4b0;
+  --chart-5: #a69580;
+  /* Refined radius for luxury aesthetic */
+  --radius: 0rem;
+  --sidebar: #faf9f7;
+  --sidebar-foreground: #1a1a1a;
+  --sidebar-primary: #1a1a1a;
+  --sidebar-primary-foreground: #faf9f7;
+  --sidebar-accent: #ebe8e3;
+  --sidebar-accent-foreground: #1a1a1a;
+  --sidebar-border: #ddd9d2;
+  --sidebar-ring: #c4a98a;
+}
+
+.dark {
+  --background: #141210;
+  --foreground: #f5f3ef;
+  --card: #1c1a17;
+  --card-foreground: #f5f3ef;
+  --popover: #1c1a17;
+  --popover-foreground: #f5f3ef;
+  --primary: #f5f3ef;
+  --primary-foreground: #141210;
+  --secondary: #2a2723;
+  --secondary-foreground: #f5f3ef;
+  --muted: #2a2723;
+  --muted-foreground: #9a958e;
+  --accent: #c4a98a;
+  --accent-foreground: #141210;
+  --destructive: #c45c5c;
+  --destructive-foreground: #f5f3ef;
+  --border: #3a3631;
+  --input: #3a3631;
+  --ring: #c4a98a;
+  --chart-1: #c4a98a;
+  --chart-2: #a69580;
+  --chart-3: #8b7355;
+  --chart-4: #d4c4b0;
+  --chart-5: #e8dfd3;
+  --sidebar: #1c1a17;
+  --sidebar-foreground: #f5f3ef;
+  --sidebar-primary: #c4a98a;
+  --sidebar-primary-foreground: #141210;
+  --sidebar-accent: #2a2723;
+  --sidebar-accent-foreground: #f5f3ef;
+  --sidebar-border: #3a3631;
+  --sidebar-ring: #c4a98a;
+}
+
+@theme inline {
+  /* Added Playfair Display for serif headings and Inter for body */
+  --font-sans: "Inter", "Inter Fallback", sans-serif;
+  --font-serif: "Playfair Display", "Playfair Display Fallback", serif;
+  --font-mono: "Geist Mono", "Geist Mono Fallback";
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  
+  /* Smooth scrolling and refined text rendering */
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  /* Elegant selection color */
+  ::selection {
+    background-color: var(--accent);
+    color: var(--foreground);
+  }
+}
+
+/* Custom luxury animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.8s ease-out forwards;
+}
+
+.animate-shimmer {
+  background: linear-gradient(90deg, transparent, rgba(196, 169, 138, 0.1), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+/* Elegant underline animation */
+.luxury-underline {
+  position: relative;
+}
+
+.luxury-underline::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background-color: currentColor;
+  transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.luxury-underline:hover::after {
+  width: 100%;
+}
